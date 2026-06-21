@@ -1,0 +1,43 @@
+{
+  "name": "@ferry-200/gen-server-client",
+  "version": "0.1.0",
+  "description": "Generate TypeScript API clients from OpenAPI specs with OpenViking-style operation IDs.",
+  "type": "module",
+  "bin": {
+    "gen-server-client": "bin/gen-server-client.mjs"
+  },
+  "exports": {
+    ".": "./src/generate.mjs",
+    "./operation-id": "./src/operation-id.mjs"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "gen:test-url": "node bin/gen-server-client.mjs --input https://raw.githubusercontent.com/figma/rest-api-spec/refs/heads/main/openapi/openapi.yaml --out .tmp/figma-client --cache-dir .tmp/cache --clean"
+  },
+  "dependencies": {
+    "@hey-api/openapi-ts": "^0.95.0",
+    "openapi-format": "^1.30.1"
+  },
+  "peerDependencies": {
+    "axios": ">=1"
+  },
+  "peerDependenciesMeta": {
+    "axios": {
+      "optional": true
+    }
+  },
+  "keywords": [
+    "openapi",
+    "typescript",
+    "client"
+  ],
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  }
+}
