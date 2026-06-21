@@ -7,7 +7,6 @@ import { fileURLToPath } from 'node:url'
 import {
   DEFAULT_CACHE_DIR,
   DEFAULT_CLIENT,
-  DEFAULT_INPUT,
   DEFAULT_OPERATION_ID_MODE,
   DEFAULT_OUT_DIR,
   generateServerClient,
@@ -22,14 +21,14 @@ function usage() {
 
 Options:
   -i, --input <url-or-file>       OpenAPI URL or local file.
-                                  Default: ${DEFAULT_INPUT}
+                                  Required unless provided as positional input.
   -o, --out <dir>                 Generated TypeScript client output directory.
                                   Default: ${DEFAULT_OUT_DIR}
       --cache-dir <dir>           Intermediate OpenAPI file directory.
                                   Default: ${DEFAULT_CACHE_DIR}
   -c, --client <name>             @hey-api/openapi-ts client.
                                   Default: ${DEFAULT_CLIENT}
-      --operation-id <mode>       openviking or preserve.
+      --operation-id <mode>       path-ref or preserve.
                                   Default: ${DEFAULT_OPERATION_ID_MODE}
       --clean                     Remove output directory before generation.
   -h, --help                      Show this help.
@@ -37,7 +36,7 @@ Options:
 
 Examples:
   gen-server-client --input https://raw.githubusercontent.com/figma/rest-api-spec/refs/heads/main/openapi/openapi.yaml --out src/gen/api-client
-  gen-server-client http://127.0.0.1:1933/openapi.json -o src/gen/ov-client
+  gen-server-client http://localhost:3000/openapi.json -o src/gen/api-client
 `
 }
 

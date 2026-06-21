@@ -2,8 +2,7 @@
 
 Generate a TypeScript API client from an OpenAPI document.
 
-The package wraps the same pipeline that was originally used by OpenViking Web
-Studio:
+The package wraps a small OpenAPI client generation pipeline:
 
 1. format and normalize the OpenAPI document with `openapi-format`
 2. optionally rewrite operation IDs from path refs into stable camelCase names
@@ -36,8 +35,8 @@ Generate from a running server:
 
 ```bash
 npx gen-server-client \
-  --input http://127.0.0.1:1933/openapi.json \
-  --out src/gen/ov-client
+  --input http://localhost:3000/openapi.json \
+  --out src/gen/api-client
 ```
 
 Local OpenAPI files are also supported:
@@ -53,7 +52,7 @@ npx gen-server-client --input ./path/to/spec.yaml --out src/gen/api-client
 --out, -o <dir>                 Generated TypeScript client output directory.
 --cache-dir <dir>               Intermediate OpenAPI file directory.
 --client, -c <name>             @hey-api/openapi-ts client.
---operation-id <mode>           openviking or preserve.
+--operation-id <mode>           path-ref or preserve.
 --clean                         Remove output directory before generation.
 --help, -h                      Show help.
 --version, -v                   Show package version.
@@ -62,24 +61,24 @@ npx gen-server-client --input ./path/to/spec.yaml --out src/gen/api-client
 Defaults:
 
 ```text
---input http://127.0.0.1:1933/openapi.json
---out src/gen/ov-client
---cache-dir .openviking/gen-server-client
+--input is required
+--out src/gen/api-client
+--cache-dir .gen-server-client
 --client @hey-api/client-axios
---operation-id openviking
+--operation-id path-ref
 ```
 
-`--operation-id openviking` makes `openapi-format` generate path-ref operation
+`--operation-id path-ref` makes `openapi-format` generate path-ref operation
 IDs, then rewrites names such as:
 
 ```text
-GET::/api/v1/resources/{resource_path}
+GET::/files/{file_key}
 ```
 
 into:
 
 ```text
-getResourceByResourcePath
+getFileByFileKey
 ```
 
 Use `--operation-id preserve` if the input OpenAPI document already has the

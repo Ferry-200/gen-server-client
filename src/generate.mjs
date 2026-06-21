@@ -9,13 +9,12 @@ import { polishOpenApiFile } from './operation-id.mjs'
 
 const require = createRequire(import.meta.url)
 
-export const DEFAULT_INPUT = 'http://127.0.0.1:1933/openapi.json'
-export const DEFAULT_OUT_DIR = 'src/gen/ov-client'
-export const DEFAULT_CACHE_DIR = '.openviking/gen-server-client'
+export const DEFAULT_OUT_DIR = 'src/gen/api-client'
+export const DEFAULT_CACHE_DIR = '.gen-server-client'
 export const DEFAULT_CLIENT = '@hey-api/client-axios'
-export const DEFAULT_OPERATION_ID_MODE = 'openviking'
+export const DEFAULT_OPERATION_ID_MODE = 'path-ref'
 
-const OPERATION_ID_MODES = new Set(['openviking', 'preserve'])
+const OPERATION_ID_MODES = new Set(['path-ref', 'preserve'])
 
 function isUrlLike(value) {
   return /^https?:\/\//i.test(value)
@@ -82,7 +81,7 @@ function createFormatConfig(outputPath, operationIdMode) {
     sort: true,
   }
 
-  if (operationIdMode === 'openviking') {
+  if (operationIdMode === 'path-ref') {
     config.generateSet = {
       operationIdTemplate: '<pathRef>',
       overwriteExisting: true,
@@ -94,7 +93,13 @@ function createFormatConfig(outputPath, operationIdMode) {
 
 export async function generateServerClient(options = {}) {
   const cwd = path.resolve(options.cwd ?? process.cwd())
-  const input = normalizeInput(options.input ?? DEFAULT_INPUT, cwd)
+  if (!options.input) {
+    throw new Error(
+      'Missing OpenAPI input. Pass --input <url-or-file> or a positional input.',
+    )
+  }
+
+  const input = normalizeInput(options.input, cwd)
   const outDir = resolveFromCwd(options.outDir ?? DEFAULT_OUT_DIR, cwd)
   const cacheDir = resolveFromCwd(options.cacheDir ?? DEFAULT_CACHE_DIR, cwd)
   const client = options.client ?? DEFAULT_CLIENT
@@ -137,7 +142,7 @@ export async function generateServerClient(options = {}) {
     { cwd },
   )
 
-  if (operationIdMode === 'openviking') {
+  if (operationIdMode === 'path-ref') {
     await polishOpenApiFile(formattedOpenApiPath)
   }
 

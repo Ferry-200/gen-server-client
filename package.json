@@ -1,7 +1,7 @@
 {
   "name": "@ferry-200/gen-server-client",
   "version": "0.1.0",
-  "description": "Generate TypeScript API clients from OpenAPI specs with OpenViking-style operation IDs.",
+  "description": "Generate TypeScript API clients from OpenAPI specs with path-derived operation IDs.",
   "type": "module",
   "bin": {
     "gen-server-client": "bin/gen-server-client.mjs"

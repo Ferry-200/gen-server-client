@@ -5,16 +5,16 @@ import { polishOperationIds, toOperationId } from '../src/operation-id.mjs'
 
 test('converts OpenAPI path refs into stable camelCase operation IDs', () => {
   assert.equal(
-    toOperationId('GET::/api/v1/resources/{resource_path}'),
-    'getResourceByResourcePath',
+    toOperationId('GET::/files/{file_key}'),
+    'getFileByFileKey',
   )
   assert.equal(
-    toOperationId('POST::/api/v1/sessions/{session_id}/commit'),
-    'postSessionIdCommit',
+    toOperationId('POST::/projects/{project_id}/files'),
+    'postProjectIdFiles',
   )
   assert.equal(
-    toOperationId('DELETE::/api/v1/admin/{account_id}/users/{user_id}'),
-    'deleteAdminUserByAccountIdAndUserId',
+    toOperationId('DELETE::/teams/{team_id}/projects/{project_id}'),
+    'deleteTeamIdProjectByProjectId',
   )
 })
 
@@ -27,9 +27,9 @@ test('polishes operation IDs in an OpenAPI document', () => {
   const document = {
     openapi: '3.1.0',
     paths: {
-      '/api/v1/resources/{resource_path}': {
+      '/files/{file_key}': {
         get: {
-          operationId: 'GET::/api/v1/resources/{resource_path}',
+          operationId: 'GET::/files/{file_key}',
         },
       },
     },
@@ -38,7 +38,7 @@ test('polishes operation IDs in an OpenAPI document', () => {
   polishOperationIds(document)
 
   assert.equal(
-    document.paths['/api/v1/resources/{resource_path}'].get.operationId,
-    'getResourceByResourcePath',
+    document.paths['/files/{file_key}'].get.operationId,
+    'getFileByFileKey',
   )
 })
